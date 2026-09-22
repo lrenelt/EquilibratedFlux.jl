@@ -3,17 +3,18 @@ using Gridap
 using Gridap.Geometry
 #using BenchmarkTools
 
-include("SpaceManager.jl")
-include("CellwiseAssembler.jl")
-include("Patch.jl")
-include("Util.jl")
+include("linear/AveragedFlux.jl")
+include("linear/CellwiseAssembler.jl")
+include("linear/FluxBuilder.jl")
+
 include("DOFManager.jl")
+include("HatFunction.jl")
 include("LinAlgAssembler.jl")
-include("AveragedFlux.jl")
-include("FluxBuilder.jl")
+include("Patch.jl")
+include("SpaceManager.jl")
+include("Util.jl")
 
 export build_equilibrated_flux
 export build_averaged_flux
-
 
 end # module
