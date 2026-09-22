@@ -11,6 +11,7 @@ include("DOFManager.jl")
 include("HatFunction.jl")
 include("LinAlgAssembler.jl")
 include("Patch.jl")
+include("PatchAssembling.jl")
 include("SpaceManager.jl")
 include("Util.jl")
 

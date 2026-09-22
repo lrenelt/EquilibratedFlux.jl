@@ -30,6 +30,11 @@ DOFManager(dm::DOFManager) = DOFManager(
   copy(dm.cell_dofs_loc),
 )
 
+function count_free_dofs(dm::DOFManager)
+  free_patch_dofs = dm.free_patch_dofs_loc
+  length(free_patch_dofs)
+end
+
 function update_cell_local_dofs!(dm::DOFManager, cellid)
   cur_cell_dofs_gl = @view dm.all_cell_dofs_gl[cellid, :]
   empty!(dm.cell_dofs_loc)

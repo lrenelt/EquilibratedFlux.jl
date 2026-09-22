@@ -5,6 +5,10 @@ using FastLapackInterface
 
 struct LinAlgObjs end
 
+"""
+  Allocate memory for the patch-local objects.
+"""
+
 instantiate_M(RT_dofs_per_cell, max_patch_cells) =
   zeros(RT_dofs_per_cell * max_patch_cells, RT_dofs_per_cell * max_patch_cells)
 
