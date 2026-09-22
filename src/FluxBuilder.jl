@@ -10,10 +10,12 @@ using ChunkSplitters
 
 #const to = TimerOutput()
 #
+#=
 function build_equilibrated_flux(𝐀ₕ, f, model::AdaptedDiscreteModel, RT_order; 
     measure = nothing, weight = 1.0, return_contributions=false)
   build_equilibrated_flux(𝐀ₕ, f, model.model, RT_order, measure = measure, weight = weight, return_contributions = return_contributions)
 end
+=#
 
 
 """
@@ -30,10 +32,12 @@ function build_equilibrated_flux(𝐀ₕ, f, model, RT_order; measure = nothing,
   linalgs = [instantiate_linalg(RT_order, 2, metadata) for i = 1:Threads.nthreads()]
   dms = build_DOFManagers(spaces)
   σ_gl = zero(spaces.RT_space)
+  #=
   diri_patches::Vector{DirichletPatch{Int32}} =
     filter(patch -> patch isa DirichletPatch, patches)
   int_patches::Vector{InteriorPatch{Int32}} =
     filter(patch -> patch isa InteriorPatch, patches)
+  =#
   η_loc = return_contributions ? zeros(length(patches)) : nothing
   build_equilibrated_flux(patches, σ_gl.free_values, linalgs, cell_objects, RT_order, dms; η=η_loc)
   if return_contributions
