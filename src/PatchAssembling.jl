@@ -60,6 +60,42 @@ function scatter_to_global_σ!(σ_gl, dm_RT, σ_patch, n_free_dofs_RT)
 end
 
 """
+Build the ψ_i-weighted patch-local dof vector from the patch-local coefficient
+vector.
+"""
+function apply_pou_weight_to_local_σ(σ_patch,
+  weight_mats,
+  dm_RT::DOFManager,
+  patch_data::PatchData;
+  check_consistency::Bool=false,
+  tol=1e-10
+  )
+  # Initialize
+  σ_scaled = zeros(size(σ_patch))
+  touched = check_consistency ? falses(length(σ_patch)) : nothing
+
+  for (n, cellid) in enumerate(patch_data.patch_cell_ids)
+      update_cell_local_dofs!(dm_RT, cellid)
+
+      # Get weighting matrix for this cell
+      Wl = weight_mats[patch_data.node_to_offsets[n]]
+
+      σ_cell = @view σ_patch[dm_RT.cell_dofs_loc]
+      σ_cell_scaled = Wl * σ_cell
+
+      @inbounds for idx_cell in eachindex(σ_cell_scaled)
+          idx_patch = dm_RT.cell_dofs_loc[idx_cell]
+          if check_consistency && touched[idx_patch]
+              @assert isapprox(σ_scaled[idx_patch], σ_cell_scaled[idx_cell]; atol=tol) "inconsistent patch dof $idx_patch: $(σ_scaled[idx_patch]) vs $(σ_cell_scaled[idx_cell])"
+          end
+          σ_scaled[idx_patch] = σ_cell_scaled[idx_cell]
+          check_consistency && (touched[idx_patch] = true)
+      end
+  end
+  return σ_scaled
+end
+
+"""
     setup_patch_system!(A, RHS, linalg, dm_RT, dm_L²)
 
   Setup of the patch system matrix A and right-hand side vector RHS from the assembled patch objects.

@@ -1,7 +1,12 @@
+using Gridap
 using Gridap.CellData
+using Gridap.Fields
+using Gridap.ReferenceFEs
 
-function _get_hat_function_cellfield(i, basis_data, model)
-  Ω = Triangulation(model)
+function _get_hat_function_cellfield(i, basis_data,
+  model::DiscreteModel;
+  Ω::Triangulation = Triangulation(model)
+  )  
   cell_to_ith_node(c) = c[i]
   A = lazy_map(cell_to_ith_node, basis_data)
   GenericCellField(A, Ω, ReferenceDomain())
