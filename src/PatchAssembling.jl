@@ -17,6 +17,18 @@ function matrix_scatter!(patch_mat, cell_mats, dm_col, dm_row, patch_data)
   end
 end
 
+function matrix_scatter_pou!(patch_mat, cell_mats, dm_col, dm_row, patch_data)
+  fill!(patch_mat, 0)
+  for (n, cellid) in enumerate(patch_data.patch_cell_ids)
+    update_cell_local_dofs!(dm_row, cellid)
+    update_cell_local_dofs!(dm_col, cellid)
+    cell_mat = cell_mats[cellid, patch_data.node_to_offsets[n]]
+    for i in axes(cell_mat, 1), j in axes(cell_mat, 2)
+      patch_mat[dm_row.cell_dofs_loc[i], dm_col.cell_dofs_loc[j]] += cell_mat[i, j]
+    end
+  end
+end
+
 """
     single_vector_scatter!(patch_vec, cell_vecs, dm, patch_data)
 """
