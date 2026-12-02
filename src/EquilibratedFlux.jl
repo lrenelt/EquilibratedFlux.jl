@@ -1,7 +1,7 @@
 module EquilibratedFlux
 using Gridap
 using Gridap.Geometry
-#using BenchmarkTool
+#using BenchmarkTools
 
 include("DOFManager.jl")
 include("HatFunction.jl")
@@ -11,15 +11,11 @@ include("PatchAssembling.jl")
 include("SpaceManager.jl")
 include("Util.jl")
 
-include("linear/AveragedFlux.jl")
-include("linear/CellwiseAssembler.jl")
-include("linear/FluxBuilder.jl")
-
+include("AveragedFlux.jl")
+include("CellwiseAssembler.jl")
+include("FluxBuilder.jl")
 
 export build_equilibrated_flux
-
 export build_averaged_flux
-
-export compute_weighted_moment_matrices
 
 end # module
